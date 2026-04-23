@@ -3,112 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pointage Hafid Sajidi</title>
+    <title>Pointage Hafid</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@700&display=swap');
 
         body {
-            background-color: #1a1a1a;
-            font-family: 'Cairo', sans-serif;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px;
         }
 
-        h1 {
-            color: #ff0000;
-            text-shadow: 2px 2px #ffff00;
-            font-size: 1.8rem;
-            text-align: center;
-            margin-bottom: 20px;
+        .header {
+            color: #FF0000;
+            text-shadow: 1px 1px #FFFF00;
+            font-size: 22px;
+            margin: 15px 0;
+            text-transform: uppercase;
         }
 
-        #pdf-content {
+        .app-container {
             width: 100%;
-            max-width: 500px;
-            background: #333;
-            padding: 15px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+            background: #111;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #333;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
         }
 
-        thead tr {
-            background-color: #ffff00;
+        th {
+            background-color: #FFFF00;
             color: #000;
+            padding: 10px 5px;
+            font-size: 13px;
+            border-bottom: 2px solid #FF0000;
         }
 
-        th, td {
-            padding: 8px 4px;
+        td {
+            padding: 5px 2px;
             text-align: center;
-            border: 1px solid #444;
         }
 
-        /* Keyboard Style Keys */
+        /* Keyboard Style Inputs */
         input {
-            background-color: #000;
-            color: #ff0000;
-            border: 1px solid #555;
-            border-radius: 4px;
-            padding: 10px 2px;
-            width: 95%;
-            font-size: 12px;
+            background-color: #1a1a1a;
+            color: #FF0000;
+            border: 1px solid #444;
+            border-radius: 6px;
+            padding: 12px 2px;
+            width: 90%;
+            font-size: 15px;
+            font-weight: bold;
             text-align: center;
-            box-shadow: 0 3px 0 #222;
+            outline: none;
+            transition: 0.2s;
         }
 
         input:focus {
-            outline: none;
-            border-color: #ffff00;
+            border-color: #FFFF00;
+            box-shadow: 0 0 5px #FFFF00;
         }
 
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 15px;
-        }
-
-        button {
+        /* Buttons Style */
+        .btn-row {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
             border: none;
-            padding: 12px 15px;
-            border-radius: 8px;
             font-weight: bold;
             cursor: pointer;
-            font-family: 'Cairo';
-            min-width: 100px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn-add { background-color: #ff0000; color: white; }
-        .btn-pdf { background-color: #28a745; color: white; }
-        .btn-clear { background-color: #555; color: white; }
+        .btn-del { background-color: #444; color: #FF0000; }
+        .btn-add-main { background-color: #FF0000; color: #fff; width: 50px; height: 50px; border-radius: 50%; font-size: 25px; margin: 15px; }
 
-        /* Style dial PDF melli kit-generer */
-        .pdf-mode {
-            background-color: white !important;
-            color: black !important;
+        .footer-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
         }
+
+        .btn-save { background-color: #28a745; color: white; padding: 12px 25px; border-radius: 25px; border: none; font-weight: bold; }
+        .btn-clear { background-color: #333; color: #aaa; padding: 12px 20px; border-radius: 25px; border: none; font-size: 12px; }
+
+        /* PDF Styling */
+        #pdf-content { background: #000; padding: 10px; width: 100%; }
     </style>
 </head>
 <body>
 
-    <div id="pdf-content">
-        <h1 id="main-title">POINTAGE HAFID SAJIDI</h1>
-        <table id="myTable">
+    <div id="pdf-content" class="app-container">
+        <div class="header" style="text-align: center;">POINTAGE HAFID SAJIDI</div>
+        <table id="pointageTable">
             <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Statut</th>
+                    <th style="width: 30%;">Date</th>
+                    <th style="width: 25%;">Statut</th>
                     <th>H/E</th>
                     <th>H/S</th>
+                    <th style="width: 40px;"></th>
                 </tr>
             </thead>
             <tbody id="tableBody">
@@ -116,10 +123,11 @@
         </table>
     </div>
 
-    <div class="actions">
-        <button class="btn-add" onclick="addNewRow()">+ Zid Khana</button>
-        <button class="btn-pdf" onclick="generatePDF()">Télécharger PDF</button>
-        <button class="btn-clear" onclick="clearData()">Clear All</button>
+    <button class="btn-add-main" onclick="addNewRow()">+</button>
+
+    <div class="footer-actions">
+        <button class="btn-save" onclick="generatePDF()">Télécharger PDF</button>
+        <button class="btn-clear" onclick="clearData()">Reset</button>
     </div>
 
     <script>
@@ -134,65 +142,68 @@
                     hs: inputs[3].value
                 });
             });
-            localStorage.setItem('hafid_data', JSON.stringify(rows));
+            localStorage.setItem('hafid_pointage_v3', JSON.stringify(rows));
         }
 
         function loadData() {
-            const saved = localStorage.getItem('hafid_data');
+            const saved = localStorage.getItem('hafid_pointage_v3');
             const tableBody = document.getElementById('tableBody');
             tableBody.innerHTML = '';
             
-            if (saved) {
-                const data = JSON.parse(saved);
-                data.forEach(item => createRow(item));
+            if (saved && JSON.parse(saved).length > 0) {
+                JSON.parse(saved).forEach(item => createRow(item));
             } else {
-                createRow();
+                for(let i=0; i<3; i++) createRow();
             }
         }
 
         function createRow(data = {date: '', status: '', he: '', hs: ''}) {
             const tableBody = document.getElementById('tableBody');
             const row = document.createElement('tr');
-            
             row.innerHTML = `
                 <td><input type="text" value="${data.date}" oninput="saveData()"></td>
                 <td><input type="text" value="${data.status}" oninput="saveData()"></td>
                 <td><input type="time" value="${data.he}" oninput="saveData()"></td>
                 <td><input type="time" value="${data.hs}" oninput="saveData()"></td>
+                <td><button class="btn-row btn-del" onclick="deleteRow(this)">-</button></td>
             `;
             tableBody.appendChild(row);
         }
 
-        function addNewRow() {
-            createRow();
+        function addNewRow() { createRow(); saveData(); }
+
+        function deleteRow(btn) {
+            btn.parentElement.parentElement.remove();
             saveData();
         }
 
         function clearData() {
             if(confirm("Bghiti tmseh kolshi?")) {
-                localStorage.removeItem('hafid_data');
+                localStorage.removeItem('hafid_pointage_v3');
                 loadData();
             }
         }
 
-        // Fonction bach t-telecharger PDF
         function generatePDF() {
             const element = document.getElementById('pdf-content');
+            // Hide delete buttons during PDF generation
+            document.querySelectorAll('.btn-del').forEach(b => b.style.display = 'none');
             
-            // Configuration dial PDF
             const opt = {
-                margin:       10,
-                filename:     'Pointage_Hafid_Sajidi.pdf',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                margin: 5,
+                filename: 'Pointage_Hafid.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 3, backgroundColor: '#000000' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
-
-            // Run html2pdf
-            html2pdf().set(opt).from(element).save();
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                document.querySelectorAll('.btn-del').forEach(b => b.style.display = 'flex');
+            });
         }
 
         window.onload = loadData;
     </script>
 </body>
 </html>
+
